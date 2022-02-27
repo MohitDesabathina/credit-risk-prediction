@@ -1,0 +1,2 @@
+[UCI Statlog German Credit Data](https://archive.ics.uci.edu/dataset/144/statlog+german+credit+data), Hans Hofmann, DOI 10.24432/C5NC77, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retrieved archive verified by dataset.py. Selected numeric fields and converted the label to a binary indicator. Only derived summaries and synthetic scenarios in the release.
+Python PSF, React MIT, FastAPI MIT, XGBoost Apache-2.0, NumPy and scikit-learn BSD-3-Clause. See requirements.lock, setup.py and evidence/osv.csv. No bundled raw dataset or third-party binaries.
