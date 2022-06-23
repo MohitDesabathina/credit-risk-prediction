@@ -21,6 +21,17 @@ def test_ties_and_bootstrap_pairing():
     assert perfect["calibrated"]["brier95"] == [0, 0]
 
 
+def test_decile_boundary_and_zero_denominators():
+    rows = reliability([1, 1, 0, 0, 1], [0, .1, .3, .3, 1])
+    assert [(r["lower"], r["n"], r["events"]) for r in rows] == [
+        (0, 1, 1), (.1, 1, 1), (.3, 2, 0), (.9, 1, 1)]
+    assert wilson(5, 10) == pytest.approx([.23659309, .76340691])
+    assert wilson(0, 1)[0] == 0
+    assert wilson(1, 1)[1] == 1
+    row = operating_point([1, 1], [.2, .3], .3)
+    assert (row["tp"], row["fn"]) == (1, 1)
+    assert row["fpr"] is row["fpr95"] is None
+    assert operating_point([0, 0], [.2, .1], .3)["precision"] is None
 
 
 
