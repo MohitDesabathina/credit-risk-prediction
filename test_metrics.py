@@ -34,6 +34,10 @@ def test_decile_boundary_and_zero_denominators():
     assert operating_point([0, 0], [.2, .1], .3)["precision"] is None
 
 
+@pytest.mark.parametrize("p", [[np.nan], [-.1], [1.1], [], [0, 1]])
+def test_invalid_inputs(p):
+    with pytest.raises(ValueError):
+        reliability([1], p)
 
 
 
