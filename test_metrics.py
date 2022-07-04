@@ -40,6 +40,14 @@ def test_invalid_inputs(p):
         reliability([1], p)
 
 
+def test_repeated_quantiles_do_not_hide_ordinal_shift():
+    ref = [1]*90 + [2]*8 + [3, 4]
+    moved = [1]*90 + [4]*10
+    assert drift(ref, ref) == 0
+    assert drift(ref, moved) > .2
+    assert drift([1]*20, [2]*20) > .2
+    with pytest.raises(ValueError):
+        drift([], ref)
 
 
 
