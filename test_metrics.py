@@ -50,4 +50,16 @@ def test_repeated_quantiles_do_not_hide_ordinal_shift():
         drift([], ref)
 
 
+def test_report_and_fit_bounds():
+    _, _, _, ref, report = train()
+    json.dumps(report, allow_nan=False)
+    assert sum(r["n"] for r in report["reliability"]) == 200
+    assert sum(r["events"] for r in report["reliability"]) == 60
+    point = next(r for r in report["thresholds"] if r["threshold"] == .3)
+    for field in ("tp", "fp", "tn", "fn", "positives", "negatives"):
+        assert sum(group[field] for group in report["groups"]) == point[field]
+    scores = forecast(Config(key="0"*32, months=120, amount=50000))
+    assert all(f["outside"] for f in scores["support"][:2])
+    for i, feature in enumerate(scores["support"]):
+        assert feature["min"] == ref[:,i].min() and feature["max"] == ref[:,i].max()
 
