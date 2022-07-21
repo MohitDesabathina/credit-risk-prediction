@@ -60,6 +60,9 @@ def report():
     return {**train()[4], "drift": monitor([row["inputs"] for row in records]),
             "recent": store.summaries(records)}
 
+@app.get("/runs")
+def recent():
+    return app.state.registry.recent()
 
 
 
