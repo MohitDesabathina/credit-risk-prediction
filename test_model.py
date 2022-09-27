@@ -19,6 +19,12 @@ def test_metrics():
         assert 0<=report[name]["auc"]<=1
         assert 0<=report[name]["brier"]<=1
 
+def test_reasons():
+    for value in [100,3000,50000]:
+        row=forecast(case(amount=value))
+        assert 0<row["probability"]<1
+        assert row["base"]+sum(r["weight"] for r in row["reasons"])==pytest.approx(row["margin"],abs=1e-5)
+        assert all(r["feature"]!="Age" for r in row["reasons"])
 
 
 
