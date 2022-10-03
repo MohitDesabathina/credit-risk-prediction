@@ -26,6 +26,10 @@ def test_reasons():
         assert row["base"]+sum(r["weight"] for r in row["reasons"])==pytest.approx(row["margin"],abs=1e-5)
         assert all(r["feature"]!="Age" for r in row["reasons"])
 
+def test_shift():
+    from simulation import monitor
+    assert monitor([])["psi"]=={}
+    assert monitor([case(amount=50000).model_dump()]*30)["psi"]["Amount"]>0.2
 
 
 
