@@ -31,6 +31,14 @@ def test_shift():
     assert monitor([])["psi"]=={}
     assert monitor([case(amount=50000).model_dump()]*30)["psi"]["Amount"]>0.2
 
+def test_conflict(tmp_path):
+    store=Registry(tmp_path/"runs.db")
+    with ThreadPoolExecutor(6) as workers:
+        results=list(workers.map(store.run,[case()]*12))
+    assert all(row==results[0] for row in results)
+    assert len(store.recent())==1
+    with pytest.raises(ValueError):
+        store.run(case(amount=2100))
 
 
 
