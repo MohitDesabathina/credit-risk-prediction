@@ -1,0 +1,2 @@
+# Scoring and persistence
+Windows x64 Core i5-12500T, Python 3.14.11, XGBoost 3.5.0, scikit-learn 1.10.0. Run .venv/Scripts/python.exe bench.py. Train once, populate 1,000 synthetic trials and time the next 500 individually. Includes both model scores, native TreeSHAP, digest, SQLite commit and readback. Excludes startup and HTTP. Sorted nearest ranks 250, 475 and 495 in evidence/hot.csv (nanoseconds) give p50 17.4787 ms, p95 28.2444 ms and p99 38.1817 ms. Single local writer and one run. See evidence/metrics.json for statistical performance.
