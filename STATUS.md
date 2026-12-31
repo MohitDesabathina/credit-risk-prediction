@@ -1,3 +1,5 @@
+> **Historical development log.** Checkpoints, pending tasks and artifact paths refer to the local builds described below. Files mentioned here may be absent from this checkout. See the [README](README.md) for usage instructions and notes on reconstructed dates.
+
 # IMPLEMENTING | New Python application. Next resolve dependencies and test core model.
 Python setup exit 0 31 wheels evidence/setup.log. UCI ZIP pinned SHA-256 from publisher download. Implemented seeded fit, sigmoid calibration and native TreeSHAP explanations. Next verify.bat full.
 verify.bat full 8 passed 1 httpx warning exit 0 33.04s evidence/full.log. OSV 33 entries no matches. bench.py exit 1 NameError Path. Moved import above first use. Next benchmark.
