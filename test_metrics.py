@@ -63,3 +63,13 @@ def test_report_and_fit_bounds():
     for i, feature in enumerate(scores["support"]):
         assert feature["min"] == ref[:,i].min() and feature["max"] == ref[:,i].max()
 
+
+
+def test_ordinal_drift_separates_tails_from_training_endpoints():
+    reference = [1, 1, 2, 2, 3, 3]
+    observed = [0, 1, 2, 3, 4, 4]
+    # Below range, three training levels, above range. Smooth each bin by 0.5.
+    baseline = np.array([0.5, 2.5, 2.5, 2.5, 0.5]) / 8.5
+    current = np.array([1.5, 1.5, 1.5, 1.5, 2.5]) / 8.5
+    expected = np.sum((current - baseline) * np.log(current / baseline))
+    assert drift(reference, observed) == pytest.approx(expected)
