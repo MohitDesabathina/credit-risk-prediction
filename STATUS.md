@@ -1,4 +1,14 @@
-> **Historical development log.** Checkpoints, pending tasks and artifact paths refer to the local builds described below. Files mentioned here may be absent from this checkout. See the [README](README.md) for usage instructions and notes on reconstructed dates.
+# Development notes
+
+GitHub records December 30, 2026 (UTC) as the creation date of this repository. Earlier commit dates include reconstructed milestones and cannot establish the original development timeline. For example, the [version of MODEL-CARD.md recorded on 2022-08-22](https://github.com/MohitDesabathina/credit-risk-prediction/blob/c91b2913f9bd160be647782ebae208ee9e1e5326/MODEL-CARD.md) contains a reference to 2026-12-30.
+
+Earlier work logs refer to “Agent 2.” The [documentation change](https://github.com/MohitDesabathina/credit-risk-prediction/commit/13afe49fe0e3a0c16a8784c07d80cba632645835) preserves the original wording in its diff. That label does not identify the author of individual code changes.
+
+OpenAI Codex assisted with documentation and CI configuration. See the [workflow](.github/workflows/ci.yml) for the checks it runs and [GitHub Actions](https://github.com/MohitDesabathina/credit-risk-prediction/actions/workflows/ci.yml) for results by commit. The [benchmark notes](BENCHMARK.md) describe the available measurements.
+
+## Historical log
+
+The entries below retain the original build notes. Pending tasks, local paths and packaging results reflect those runs. Some referenced files are outside this repository. Follow the [README](README.md) for current instructions.
 
 # IMPLEMENTING | New Python application. Next resolve dependencies and test core model.
 Python setup exit 0 31 wheels evidence/setup.log. UCI ZIP pinned SHA-256 from publisher download. Implemented seeded fit, sigmoid calibration and native TreeSHAP explanations. Next verify.bat full.

@@ -2,7 +2,11 @@
 
 Compare logistic regression and gradient-boosted trees on historical Statlog German Credit data. Explore a fictional case to see how the model score, calibration and training range relate. Class 2 is a historical label with no defined default horizon.
 
-[Implementation](simulation.py) · [Tests](test_model.py) · [Architecture](ARCHITECTURE.md) · [Model card](MODEL-CARD.md) · [Benchmark](BENCHMARK.md)
+[Implementation](simulation.py) · [Tests](test_model.py) · [Architecture](ARCHITECTURE.md) · [Model card](MODEL-CARD.md) · [Benchmark](BENCHMARK.md) · [CI runs](https://github.com/MohitDesabathina/credit-risk-prediction/actions/workflows/ci.yml)
+
+[Regression test](https://github.com/MohitDesabathina/credit-risk-prediction/blob/bca06bd7536358c42ddd4bffdcbe5faec0fc9dcc/test_model.py#L22) · The base value plus feature contributions must recover the raw margin. Age is excluded from the explanation.
+
+> **Project history.** Published on GitHub in December 2026. The commit history includes reconstructed milestones. [Development notes](STATUS.md) explain the dates and the scope of the tests.
 
 ## Local setup
 
@@ -17,7 +21,3 @@ Training runs locally on startup after the dataset checksum is verified. No exec
 
 ## Trial search and sensitivity analysis
 Save a fictional trial, inspect the training support and search the last 40 by label or ID. The sensitivity control changes only aggregate holdout metrics. Export JSON contains the selected saved scenario. See MODEL-CARD.md for limitations.
-
-## Project history
-
-Some Git dates represent reconstructed portfolio milestones and may differ from actual development dates. [Development notes](STATUS.md) record local checks and limitations.
