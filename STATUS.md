@@ -12,4 +12,4 @@ full .\verify.bat full exit=0 seconds=20.3535627
 launcher .\.venv\Scripts\python.exe probe.py exit=0 seconds=18.7187404
 Both ZIPs SHA-256 06E3860620D973C21E016C1C8FA28CDECDB2312A7A953329AA10A119AE063418
 Unchanged source manifest SHA-256 1D8AFD770AB327AE329C36C77FB9F2E9A0F9F602ED1345FACE8D67C564244F38
-Agent 2 local iteration · See ../../reports/agent-2/23.md for current results. Original ZIPs and TRANSFER.sha256 predate this work.
+The original ZIPs and TRANSFER.sha256 predate these changes.
