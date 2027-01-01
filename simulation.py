@@ -25,6 +25,17 @@ class Config(BaseModel):
 
 @lru_cache(maxsize=1)
 def train():
+    return fit_split(23)
+
+
+def partition(y, seed):
+    pool,test=train_test_split(np.arange(len(y)),test_size=200,stratify=y,random_state=seed)
+    fit,cal=train_test_split(pool,test_size=200,stratify=y[pool],random_state=seed)
+    return fit,cal,test
+
+
+def fit_split(seed):
+    """Fit fresh estimators without updating the cached interactive model."""
     path=check()
     with ZipFile(path) as archive:
         rows=[line.split() for line in archive.read("german.data").decode("ascii").splitlines()]
@@ -33,8 +44,7 @@ def train():
     y=np.array([int(r[20])-1 for r in rows])
     if len(rows)!=1000 or y.sum()!=300:
         raise ValueError("Unexpected dataset")
-    pool,test=train_test_split(np.arange(len(y)),test_size=200,stratify=y,random_state=23)
-    fit,cal=train_test_split(pool,test_size=200,stratify=y[pool],random_state=23)
+    fit,cal,test=partition(y,seed)
     baseline=make_pipeline(StandardScaler(),LogisticRegression(max_iter=500)).fit(x[fit],y[fit])
     model=xgb.XGBClassifier(n_estimators=60,max_depth=3,learning_rate=.06,n_jobs=1,random_state=23).fit(x[fit],y[fit])
     def margin(idx):
@@ -49,7 +59,7 @@ def train():
             **operating_point(target, pred, 0.30)))
     report=holdout(y[test], baseline.predict_proba(x[test])[:,1], model.predict_proba(x[test])[:,1], p)
     report.update(groups=groups,split=[len(fit),len(cal),len(test)],slope=float(sigmoid.coef_[0,0]),
-        intercept=float(sigmoid.intercept_[0]),model="german-23-v1")
+        intercept=float(sigmoid.intercept_[0]),model=f"german-{seed}-v1")
     return model,sigmoid,baseline,x[fit],report
 
 

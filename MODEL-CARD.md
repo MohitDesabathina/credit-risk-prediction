@@ -1,4 +1,12 @@
 # german-23-v1
+
+## Sensitivity to the data split
+
+After setup, run `.venv\Scripts\python.exe refits.py` on Windows. The [experiment](refits.py) prints aggregate JSON for five stratified splits using seeds 23, 41, 59, 71 and 89. Each split starts with fresh estimators. It fits the scaler, logistic baseline and boosted trees on 600 records, calibrates on a separate 200 and evaluates all variants on the same remaining 200. The tree seed stays at 23 to isolate split sensitivity. The interactive model continues to use split 23.
+
+Compare the minimum, median and maximum AUC and Brier loss across splits. Negative paired Brier differences favor calibration. Repeated splits reuse observations, so their range is descriptive. It cannot provide independent replication, a confidence interval or external validation. The [tests](test_refits.py) check partition membership, stratification, reproducibility and agreement with the interactive model at seed 23.
+
+## Reference split
 Purpose is education on model diagnostics. The historical class 2 is treated as adverse. This is a proxy without an established time horizon for default. Never use scores for credit decisions, eligibility or real people.
 
 Use 1,000 Statlog records with a seeded stratified split (23). Fit on 600 rows. Train a sigmoid on margins for 200 separate calibration records. Compute metrics once on the 200-row holdout. Four numeric inputs are duration, amount, installment band and existing credits. The baseline uses standardized logistic regression. XGBoost uses 60 trees, depth 3 and learning rate 0.06. XGBoost native TreeSHAP contributions add to the raw margin after including the base value. They do not explain causal effects or probability-point changes.
